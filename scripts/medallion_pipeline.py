@@ -165,7 +165,7 @@ def build_gold(df_silver: pd.DataFrame, gold_dir: Path) -> None:
     date_idx = pd.date_range(df_silver["Date"].min(), df_silver["Date"].max(), freq="D")
     dim_date = pd.DataFrame({
         "Date": date_idx.strftime("%Y-%m-%d"),
-        "date_key": date_idx.strftime("%Y%m%d").astype(int),
+        "date_key": date_idx.strftime("%Y%m%d").astype(int).to_numpy(),
         "Year": date_idx.year,
         "Month": date_idx.month,
         "YearMonth": date_idx.strftime("%Y-%m"),
@@ -189,7 +189,7 @@ def build_gold(df_silver: pd.DataFrame, gold_dir: Path) -> None:
 
     # 3. fact_marketing_daily
     fact = df_silver.merge(dim_campaign[["campaign_id", "Campaign"]], on="Campaign", how="left")
-    fact["date_key"] = fact["Date"].map(lambda x: date_idx[date_idx == x].strftime("%Y%m%d").astype(int))
+    fact["date_key"] = pd.DatetimeIndex(fact["Date"]).strftime("%Y%m%d").astype(int).to_numpy()
     fact_cols = ["date_key", "campaign_id", "CustomerType", "Region", "Device"] + BASE_METRIC_COLS
     fact[fact_cols].to_csv(gold_dir / "fact_marketing_daily.csv", index=False, encoding="utf-8-sig")
 
