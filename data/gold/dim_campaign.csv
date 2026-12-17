@@ -1,0 +1,9 @@
+﻿campaign_id,Campaign,Channel,FunnelStage
+CMP_01,EM_Reactivation,Email Marketing,Retention
+CMP_02,EM_Welcome_Flow,Email Marketing,Retention
+CMP_03,FB_Prospecting_Lookalike,Facebook Ads,Acquisition
+CMP_04,FB_Remarketing_Cart,Facebook Ads,Remarketing
+CMP_05,GG_Search_Brand,Google Ads,Conversion
+CMP_06,GG_Search_NonBrand,Google Ads,Acquisition
+CMP_07,TT_Spark_Conversion,TikTok Ads,Acquisition
+CMP_08,TT_Video_Awareness,TikTok Ads,Awareness
